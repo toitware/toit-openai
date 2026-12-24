@@ -584,7 +584,7 @@ class Choice:
     text = json["text"]
     index = json["index"]
     if json.contains "logprobs" and json["logprobs"]:
-      logprobs = json["logprobs"].map: Logprobs.from-json it
+      logprobs = Logprobs.from-json json["logprobs"]
     else:
       logprobs = null
     finish-reason = json.get "finish_reason"
